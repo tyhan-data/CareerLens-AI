@@ -1,0 +1,17 @@
+fastapi
+uvicorn
+pydantic
+pydantic_settings
+
+langchain
+langchain-google-genai
+langchain-groq
+
+python-dotenv
+python-multipart
+
+pymupdf
+
+pymysql
+sqlalchemy
+alembic

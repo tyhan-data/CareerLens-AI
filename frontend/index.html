@@ -1,0 +1,705 @@
+
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CareerLens AI – Make Your Resume Job-Ready with AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09051a;--ink:#f3f0ff;--muted:#a79fcb;--glass:rgba(255,255,255,.06);--line:rgba(255,255,255,.13);--a:#8b5cf6;--b:#ec4899;--c:#22d3ee;--ok:#34d399;--okbg:rgba(52,211,153,.14);--warn:#fbbf24;--warnbg:rgba(251,191,36,.14);--bad:#fb7185;--g:linear-gradient(135deg,#8b5cf6,#ec4899)}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;background:radial-gradient(900px 500px at 10% -10%,#3b1a8a55,transparent),radial-gradient(800px 500px at 100% 10%,#be185d40,transparent),var(--bg);min-height:100vh;overflow-x:hidden}
+body.lock{overflow:hidden}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.15;margin:0 0 .5em}h1{font-size:clamp(2.2rem,5.2vw,3.8rem)}h2{font-size:1.7rem}
+.wrap{max-width:1120px;margin:0 auto;padding:40px 20px}.muted{color:var(--muted)}.small{font-size:.85rem}
+:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.grad{background:linear-gradient(90deg,#c4b5fd,#f472b6,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav{position:sticky;top:0;z-index:20;background:rgba(9,5,26,.7);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;max-width:1120px;margin:auto}
+.nav nav{display:flex;align-items:center}.nav nav a{margin-left:20px;color:var(--muted);text-decoration:none;font-weight:500;transition:color .2s}.nav nav a:hover{color:#fff}
+.logo{display:flex;align-items:center;gap:10px;font:700 1.1rem Sora;color:#fff;text-decoration:none}.logo svg{width:28px;height:28px;animation:pulse 3s ease-in-out infinite}
+.status{margin-left:20px;font-size:.8rem;color:var(--muted);display:flex;align-items:center;gap:6px}.status i{width:8px;height:8px;border-radius:50%;background:#777}
+.status.on i{background:var(--ok);box-shadow:0 0 10px var(--ok)}.status.off i{background:var(--bad)}
+.burger{display:none;background:none;border:0;color:#fff;font-size:1.5rem}
+.btn{border:0;border-radius:12px;padding:12px 24px;font:600 1rem Inter;cursor:pointer;text-decoration:none;display:inline-block;color:#fff;transition:transform .2s,box-shadow .2s,opacity .2s}
+.btn.primary{background:var(--g);box-shadow:0 10px 30px -10px var(--b)}.btn.primary:hover{transform:translateY(-2px);box-shadow:0 14px 34px -8px var(--b)}
+.btn.ghost{background:var(--glass);border:1px solid var(--line)}.btn.ghost:hover{border-color:var(--c)}.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:36px;align-items:center;padding-top:28px}
+.hero-text>*{animation:rise .6s both}.hero-text>:nth-child(2){animation-delay:.08s}.hero-text>:nth-child(3){animation-delay:.16s}.hero-text>:nth-child(4){animation-delay:.24s}
+.hero p.d{font-size:1.1rem;color:var(--muted);max-width:50ch}.cta{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
+.pill{display:inline-block;padding:5px 14px;border-radius:99px;background:var(--glass);border:1px solid var(--line);font-size:.85rem;color:#d8ccff;margin-bottom:14px}
+.scan{position:relative;width:min(330px,100%);margin-top:26px}
+.sheetmock{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:18px;position:relative;overflow:hidden;backdrop-filter:blur(8px)}
+.sheetmock s{display:block;height:8px;border-radius:6px;background:rgba(255,255,255,.14);margin:10px 0;text-decoration:none}
+.sheetmock s:nth-child(1){width:45%;height:12px;background:var(--g)}.sheetmock s:nth-child(3){width:80%}.sheetmock s:nth-child(5){width:65%}.sheetmock s:nth-child(7){width:72%}
+.beam{position:absolute;left:0;right:0;height:46px;background:linear-gradient(transparent,rgba(34,211,238,.35),transparent);border-bottom:2px solid var(--c);animation:scan 3.2s ease-in-out infinite}
+.fl{position:absolute;padding:4px 12px;border-radius:99px;font-size:.78rem;font-weight:600;animation:float 4s ease-in-out infinite;backdrop-filter:blur(6px)}
+.fl.ok{background:var(--okbg);color:var(--ok);right:-18px;top:14px}.fl.miss{background:var(--warnbg);color:var(--warn);left:-14px;bottom:18px;animation-delay:1.3s}
+.formcard,.panel,.card,.stat{background:var(--glass);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(14px)}
+.formcard{padding:24px;box-shadow:0 30px 80px -30px #000;animation:rise .7s .15s both}.card{padding:22px}.stat{padding:20px}
+.card{transition:transform .25s,border-color .25s}.card:hover{transform:translateY(-5px);border-color:var(--a)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--g);font-size:1.3rem;margin-bottom:12px}
+label{display:block;font-weight:600;margin:14px 0 6px;font-size:.92rem}
+input[type=text],textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.28);color:var(--ink);font:inherit}
+input::placeholder,textarea::placeholder{color:#7d75a3}textarea{resize:vertical}.error{color:var(--bad);min-height:1.3em;margin:4px 0;font-size:.88rem}
+.link{background:none;border:0;color:var(--c);cursor:pointer;font:inherit;font-size:.85rem;padding:0}
+.drop{border:2px dashed var(--line);border-radius:16px;padding:22px;text-align:center;cursor:pointer;transition:.2s}
+.drop:hover,.drop.over{border-color:var(--c);background:rgba(34,211,238,.07)}
+.up-ico{font-size:1.8rem;color:var(--c);animation:float 2.6s ease-in-out infinite}.drop p{margin:2px 0}
+#dropFile{animation:pop .35s both}.file-row{display:flex;gap:12px;align-items:center;justify-content:center;text-align:left}
+.pdf{background:var(--b);color:#fff;font-weight:700;font-size:.72rem;padding:10px 8px;border-radius:8px}.file-actions{margin-top:12px;display:flex;gap:10px;justify-content:center}.file-actions .btn{padding:8px 16px}
+.ai-mark{position:relative;aspect-ratio:1;margin:auto;display:grid;place-items:center}
+.ai-mark i{position:absolute;inset:0;border-radius:50%;border:1.5px solid transparent;border-top-color:var(--c);border-right-color:var(--a);animation:spin 5s linear infinite}
+.ai-mark i:nth-child(2){inset:14%;border-top-color:var(--b);border-right-color:var(--c);animation-duration:3.4s;animation-direction:reverse}
+.ai-mark em{position:absolute;inset:0;animation:spin 3s linear infinite}.ai-mark em:before{content:"";position:absolute;top:2%;left:50%;width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 14px var(--c)}
+.ai-mark svg{width:34%;filter:drop-shadow(0 0 18px var(--b));animation:pulse 2.4s ease-in-out infinite}
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(9,5,26,.9);backdrop-filter:blur(12px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px;animation:fade .3s}
+.bar{width:min(380px,80vw);height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+#bar{height:100%;width:0;background:linear-gradient(90deg,var(--c),var(--a),var(--b));border-radius:8px;transition:width .25s}
+#bar.indet{width:35%!important;animation:slide 1.2s ease-in-out infinite}
+.sheet{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:16px;background:rgba(5,2,15,.7);backdrop-filter:blur(8px);animation:fade .25s}
+.sheet-in{width:min(920px,100%);max-height:94vh;display:flex;flex-direction:column;background:#120b2c;border:1px solid var(--line);border-radius:24px;box-shadow:0 40px 120px -20px #000;animation:pop .35s both;overflow:hidden}
+.sheet-top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);gap:10px}
+.tabs{display:flex;gap:6px;overflow-x:auto}.tab{background:none;border:0;color:var(--muted);font:600 .92rem Inter;padding:9px 16px;border-radius:99px;cursor:pointer;white-space:nowrap}
+.tab[aria-selected=true]{background:var(--g);color:#fff}.x{background:var(--glass);border:1px solid var(--line);color:#fff;border-radius:50%;width:36px;height:36px;cursor:pointer;flex:none}
+.sheet-body{padding:20px;overflow-y:auto}
+.inline-load{display:flex;gap:12px;align-items:center;margin-top:18px;color:var(--muted)}
+.spin{width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--c);border-radius:50%;animation:spin .8s linear infinite}
+.stats{display:grid;grid-template-columns:230px repeat(2,1fr);gap:16px}.ring-card{grid-row:span 2;display:grid;place-items:center;text-align:center}
+.ring{position:relative;width:160px;height:160px}.ring svg{transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:12;stroke-linecap:round}
+.ring .t{stroke:var(--line)}.ring .v{stroke:url(#g);transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)}.ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 2.1rem Sora}
+.stat b{display:block;font:700 2rem Sora}.mini{height:6px;background:var(--line);border-radius:6px;margin-top:10px;overflow:hidden}.mini i{display:block;height:100%;background:var(--g);transition:width 1.2s}
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.skills h3{font-size:1rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chip{padding:5px 12px;border-radius:99px;font-size:.86rem;font-weight:500}.chip.ok{background:var(--okbg);color:var(--ok)}.chip.miss{background:var(--warnbg);color:var(--warn)}
+.models{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+.model{border:1.5px solid var(--line);border-radius:14px;padding:13px 16px;cursor:pointer;display:flex;gap:10px;align-items:center;transition:.2s;background:var(--glass)}
+.model:has(input:checked){border-color:var(--c);background:rgba(34,211,238,.1);box-shadow:0 0 24px -8px var(--c)}.model input{accent-color:var(--c)}
+.result{margin-top:20px;animation:rise .5s both}.result h3{margin-top:18px;font-size:1.02rem}.result ul{padding-left:20px;margin:6px 0}
+.tag{display:inline-block;font-size:.8rem;padding:3px 12px;border-radius:99px;background:rgba(34,211,238,.12);color:var(--c)}
+.imp{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px;background:rgba(0,0,0,.2)}.imp p{margin:6px 0}
+.badge{float:right;font-size:.76rem;font-weight:700;padding:3px 10px;border-radius:99px}
+.badge.high{background:rgba(251,113,133,.18);color:var(--bad)}.badge.medium{background:var(--warnbg);color:var(--warn)}.badge.low{background:var(--okbg);color:var(--ok)}
+.soon{display:inline-flex;gap:12px;align-items:center;margin-top:16px;border:1px dashed var(--a);border-radius:14px;padding:12px 18px}.soon span{color:var(--c);font-weight:600}
+#toasts{position:fixed;right:16px;bottom:16px;z-index:70;display:grid;gap:8px}.toast{background:#2b1d5e;border:1px solid var(--a);padding:12px 18px;border-radius:12px;max-width:340px;animation:rise .3s both}.toast.err{background:#5e1d34;border-color:var(--bad)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}@keyframes fade{from{opacity:0}}@keyframes pop{from{opacity:0;transform:scale(.95)}}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes float{50%{transform:translateY(-7px)}}@keyframes pulse{50%{transform:scale(1.1)}}
+@keyframes slide{0%{margin-left:-35%}100%{margin-left:100%}}@keyframes scan{0%,100%{top:-46px}50%{top:100%}}
+@media(max-width:860px){.hero,.grid3,.stats,.skills,.models{grid-template-columns:1fr}.ring-card{grid-row:auto}.scan{display:none}
+.burger{display:block}.nav nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:flex-start;gap:10px;background:#120b2c;padding:14px 20px;border-bottom:1px solid var(--line)}
+.nav nav.open{display:flex}.nav nav a,.status{margin:0}.sheet{padding:0}.sheet-in{max-height:100vh;height:100vh;border-radius:0}.wrap{padding:28px 16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.sr{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}label.btn{cursor:pointer}
+.hero2{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center;padding-top:36px}.stats3{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stats3 .stat b{display:block;font:700 2rem Sora;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
+.example{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:22px;backdrop-filter:blur(14px);animation:rise .7s .15s both;box-shadow:0 30px 80px -30px #000}
+.ex-row{display:flex;gap:18px;align-items:center;margin:14px 0}.lbl{color:var(--ok);font-weight:600;margin-top:4px}
+.mring{position:relative;width:110px;height:110px;flex:none;border-radius:50%;background:conic-gradient(var(--ok) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.mring b{width:84px;height:84px;border-radius:50%;background:#150d33;display:grid;place-items:center;font:700 1.5rem Sora}
+.band{background:linear-gradient(180deg,transparent,rgba(139,92,246,.12),transparent);border-block:1px solid var(--line)}
+.analyzer{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:center}.a-side h2{font-size:2rem}
+.steps{list-style:none;padding:0;margin:18px 0}.steps li{display:flex;gap:14px;align-items:center;margin:12px 0}
+.steps b{width:34px;height:34px;border-radius:50%;background:var(--g);display:grid;place-items:center;flex:none}
+.faq{max-width:780px}.faq details{background:var(--glass);border:1px solid var(--line);border-radius:14px;margin:10px 0;padding:0 18px;transition:border-color .2s}
+.faq details[open]{border-color:var(--a)}.faq summary{cursor:pointer;padding:15px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between}
+.faq summary::after{content:"+";color:var(--c);font-size:1.3rem;line-height:1}.faq details[open] summary::after{content:"–"}.faq p{margin:0 0 16px;color:var(--muted)}
+.foot{border-top:1px solid var(--line);background:rgba(0,0,0,.25)}.fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:32px}
+.foot h4{margin:0 0 10px;font-family:Sora}.foot a:not(.logo){display:block;color:var(--muted);text-decoration:none;margin:6px 0}.foot a:not(.logo):hover{color:var(--c)}
+.copy{text-align:center;padding:0 20px 24px}
+.dash-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}.dash-head h3{margin:0}
+.dh-l{display:flex;gap:12px;align-items:center}.dh-ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--ok);color:var(--ok);font-size:1.4rem;flex:none}
+.dgrid{display:grid;grid-template-columns:.9fr 1.3fr;gap:16px}.dcard{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:18px;padding:20px}
+.dleft{text-align:center}.dleft .ring{width:190px;height:190px;margin:4px auto 10px}.dleft .ring b{font-size:2.6rem}.dleft .lbl{font-size:1.1rem;margin:0 0 8px}
+.pref{margin-top:16px;background:rgba(0,0,0,.2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left}.pref b{float:right;font:700 1.1rem Sora}
+.kw-head{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px}.kw-head h4{margin:0;font-family:Sora}.kw-head+.chips{margin-bottom:18px}
+.kw-count.ok{color:var(--ok)}.kw-count.miss{color:var(--warn)}.kw-count{font-size:.85rem;font-weight:600}
+.chip.ok{border:1px solid rgba(52,211,153,.4)}.chip.miss{border:1px solid rgba(251,191,36,.4)}
+.tip{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:rgba(0,0,0,.2)}.tip .btn{padding:9px 18px;border:1px solid var(--ok);color:var(--ok);background:transparent}
+.sum-top{display:flex;justify-content:space-between;align-items:center}.sum-hero{margin:14px 0;padding:18px 20px;border-left:3px solid var(--b);background:rgba(236,72,153,.08);border-radius:0 14px 14px 0;font-size:1.05rem}
+.sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.sum-card{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:16px}.sum-card h4{margin:0 0 6px;font-family:Sora;color:var(--c)}.sum-card ul{margin:0;padding-left:18px}
+@media(max-width:860px){.hero2,.analyzer,.fgrid,.dgrid,.sum-grid{grid-template-columns:1fr}.stats3{grid-template-columns:1fr}.stats3 .stat{display:flex;justify-content:space-between;align-items:center}}
+.a-head{text-align:center;margin-bottom:24px}.a-head h2{font-size:2rem;margin-bottom:.2em}
+.aform{display:grid;grid-template-columns:1fr 1fr;gap:20px}.aform .formcard{margin:0;animation:none;display:flex;flex-direction:column}
+.step-tag{align-self:flex-start;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c);background:rgba(34,211,238,.12);padding:3px 12px;border-radius:99px;margin-bottom:8px}
+.aform h3{margin-bottom:.6em}.aform .drop{flex:1;min-height:260px;display:grid;place-items:center}.aform textarea{flex:1}
+.aform-act{grid-column:1/-1;text-align:center}.btn.big{padding:15px 56px;font-size:1.1rem}
+.sc{display:flex;align-items:center;gap:16px;position:relative;overflow:hidden;transition:transform .25s,border-color .25s}.sc:hover{transform:translateY(-4px)}
+.sc::after{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--cc);opacity:.9}.sc:hover{border-color:var(--cc)}
+.sc.c1{--cc:#22d3ee}.sc.c2{--cc:#34d399}.sc.c3{--cc:#ec4899}
+.sc-ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:1.5rem;flex:none;color:var(--cc);background:color-mix(in srgb,var(--cc) 16%,transparent);box-shadow:0 0 28px -6px var(--cc)}
+.stats3 .sc b{font-size:2.2rem;line-height:1.1;background:none;color:var(--ink);-webkit-text-fill-color:currentcolor}
+.mat{letter-spacing:.2em;font-weight:700;background:linear-gradient(90deg,#c4b5fd,#f472b6,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.btn.sm{padding:8px 16px;font-size:.88rem}
+
+/* Responsive form */
+@media(max-width:860px) {
+    .aform {
+        grid-template-columns: 1fr;
+    }
+    .btn.big {
+        width: 100%;
+        padding: 15px 20px;
+    }
+    .stats3 .stat.sc {
+        display: flex;
+    }
+}
+
+/* Dashboard compact size */
+.dash-head {
+    margin-bottom: 10px;
+}
+.dgrid {
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 12px;
+    align-items: stretch;
+}
+.dcard {
+    padding: 14px;
+    border-radius: 16px;
+    min-width: 0;
+}
+.dleft .ring {
+    width: 130px;
+    height: 130px;
+    margin: 0 auto 6px;
+}
+.dleft .ring svg {
+    width: 130px;
+    height: 130px;
+}
+.dleft .ring b {
+    font-size: 2rem;
+}
+.mstats {
+    margin-top: 10px;
+    gap: 8px;
+}
+.mstat {
+    padding: 8px 10px;
+    min-width: 0;
+}
+.mstat b {
+    font-size: 1.4rem;
+}
+.groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 0;
+}
+.dgrid + .tip {
+    margin-top: 10px;
+}
+
+/* Dashboard mobile responsive */
+@media(max-width:860px) {
+    .dgrid {
+        grid-template-columns: 1fr;
+    }
+    .groups {
+        grid-template-columns: 1fr;
+    }
+    .dcard {
+        padding: 14px;
+    }
+}
+
+.aform{align-items:start}.aform .drop{min-height:0;padding:14px;border-radius:20px;border-color:rgba(236,72,153,.4)}.aform .textarea,.aform textarea{flex:none}
+.aform .up-ico{font-size:1.9rem}.aform .drop p{margin:2px 0;font-size:.92rem}.aform .drop .btn{padding:7px 18px;font-size:.88rem;margin:6px 0}.aform .file-row{margin-bottom:4px}
+.tabs{position:relative;padding:4px;background:rgba(255,255,255,.05);border-radius:99px}
+.tab-ind{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:99px;background:linear-gradient(90deg,#8b5cf6,#ec4899,#22d3ee,#8b5cf6);background-size:300% 100%;animation:flowx 5s linear infinite;transition:transform .35s cubic-bezier(.4,0,.2,1),width .35s;box-shadow:0 6px 20px -6px var(--b)}
+.tabs .tab{position:relative;z-index:1;transition:color .2s}.tabs .tab[aria-selected=true]{background:none;color:#fff}.tab:hover{color:#fff}
+.panel-in{animation:tabin .35s cubic-bezier(.2,.8,.2,1) both}
+.dpop{animation:springCard .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0)*90ms)}
+.dcard{transition:transform .25s,border-color .25s,box-shadow .25s}.dcard:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.28);box-shadow:0 18px 40px -22px #000}
+.dleft .ring::before{content:"";position:absolute;inset:-12px;border-radius:50%;background:radial-gradient(circle,rgba(52,211,153,.4),transparent 66%);filter:blur(14px);animation:glow 3.4s ease-in-out infinite}
+.dleft .ring svg,.dleft .ring b{position:relative}.dleft .ring b{position:absolute}
+.mstats{display:grid;grid-template-columns:1fr 1fr;gap:14px}.mstat b{display:block;font:700 2rem Sora}.ok-t{color:var(--ok)}.miss-t{color:var(--warn)}
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.dgrid+.tip{margin-top:16px}
+.chip{animation:springIn .45s cubic-bezier(.34,1.56,.64,1) both;animation-delay:min(calc(var(--i,0)*45ms),900ms)}.chip.sug{background:rgba(34,211,238,.12);color:var(--c);border:1px solid rgba(34,211,238,.35)}
+.model{border:1.5px solid transparent;background:linear-gradient(#150d33,#150d33) padding-box,linear-gradient(var(--line),var(--line)) border-box;transition:transform .2s,box-shadow .2s}.model:hover{transform:translateY(-2px)}
+.model input{appearance:none;-webkit-appearance:none;width:18px;height:18px;border-radius:50%;border:2px solid #6d63a0;flex:none;margin:0;transition:.2s}.model input:checked{border:5px solid var(--c);box-shadow:0 0 12px var(--c)}
+.model:has(input:checked){border-color:transparent;background:linear-gradient(#1a1040,#1a1040) padding-box,linear-gradient(90deg,var(--c),var(--a),var(--b),var(--c)) border-box;background-size:100% 100%,300% 100%;animation:flow 4s linear infinite;box-shadow:0 0 28px -10px var(--c)}
+.sel-model{margin:0 0 14px;color:var(--muted)}.sel-model b{color:var(--c)}
+.ai-load{display:flex;align-items:center;gap:16px;margin-top:18px;color:var(--muted);animation:fade .3s}
+.rsec{margin-top:22px}.rsec h3{margin:0 0 10px;font-size:1.02rem}
+.str-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.str-card{position:relative;padding:12px 14px 12px 38px;border-radius:14px;background:var(--okbg);border:1px solid rgba(52,211,153,.3);font-size:.93rem;animation:rise .5s both;animation-delay:min(calc(var(--i,0)*90ms),900ms)}.str-card::before{content:"✓";position:absolute;left:14px;color:var(--ok);font-weight:700}
+.insight{padding:18px 20px;border-radius:16px;background:linear-gradient(135deg,rgba(139,92,246,.2),rgba(34,211,238,.1));border:1px solid rgba(139,92,246,.45);line-height:1.7}
+.insight::before{content:"✦ AI insight";display:block;font:700 .72rem Sora;letter-spacing:.1em;text-transform:uppercase;color:var(--c);margin-bottom:6px}
+.imp2{border:1px solid var(--line);border-radius:14px;margin-top:10px;background:rgba(255,255,255,.04);overflow:hidden;animation:rise .5s both;animation-delay:min(calc(var(--i,0)*80ms),800ms)}
+.imp-head{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;cursor:pointer}.imp-head:focus-visible{outline:3px solid var(--c)}
+.imp-head .badge{float:none}.imp-head strong{flex:1}.chev{transition:transform .3s;color:var(--muted)}.imp2.open .chev{transform:rotate(180deg)}
+.imp-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}.imp2.open .imp-body{grid-template-rows:1fr}.imp-in{overflow:hidden;padding:0 16px}.imp2.open .imp-in{padding-bottom:14px}.imp-in p{margin:8px 0}
+.mi{display:flex;gap:10px;padding:10px 14px;border-radius:12px;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.25);margin-top:8px}.mi::before{content:"ℹ";color:var(--warn)}
+@keyframes springIn{from{opacity:0;transform:scale(.6) translateY(8px)}to{opacity:1;transform:none}}
+@keyframes springCard{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes glow{50%{opacity:.5;transform:scale(1.06)}}@keyframes tabin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes flow{to{background-position:0 0,300% 0}}@keyframes flowx{to{background-position:300% 0}}
+@media(max-width:860px){.groups{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header class="nav"><div class="nav-in">
+ <a href="#home" class="logo"><svg viewBox="0 0 24 24"><defs><linearGradient id="sa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs><path fill="url(#sa)" d="M12 1l2.4 7.2L22 10.6l-7.6 2.4L12 21l-2.4-8L2 10.6l7.6-2.4z"/></svg> CareerLens AI</a>
+ <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+ <nav id="menu"><a href="#home">Home</a><a href="#features">Features</a><a href="#analyze">Analyze Resume</a><a href="#faq">FAQ</a><a href="#about">About</a><span class="status" id="status"><i></i><span>Checking...</span></span></nav>
+</div></header>
+<main>
+<section id="home" class="wrap hero2">
+ <div class="hero-text">
+  <span class="pill">✦ AI-powered resume check</span>
+  <h1>Make Your Resume <span class="grad">Job-Ready</span> with AI.</h1>
+  <p class="d">Analyze your resume against any job description, discover skill gaps, and receive personalized recommendations powered by AI.</p>
+  <div class="cta"><a href="#analyze" class="btn primary">Analyze My Resume</a><button class="btn ghost" id="viewBtn" hidden>View last results</button></div>
+ </div>
+ <div class="example"><span class="tag">Example report</span>
+  <div class="ex-row"><div class="mring" style="--p:78"><b>78%</b></div><div><strong>Data Analyst</strong><div class="muted small">Sample only, not your data</div><div class="lbl">Good Match</div></div></div>
+  <div class="chips"><span class="chip ok">SQL ✓</span><span class="chip ok">Python ✓</span><span class="chip ok">Excel ✓</span><span class="chip miss">Looker</span><span class="chip miss">BigQuery</span></div>
+ </div>
+ <div class="stats3">
+  <div class="stat sc c1"><span class="sc-ic">▤</span><div><b id="st-total">—</b><span class="muted small">Resumes analyzed</span></div></div>
+  <div class="stat sc c2"><span class="sc-ic">◎</span><div><b id="st-avg">—</b><span class="muted small">Average match score</span></div></div>
+  <div class="stat sc c3"><span class="sc-ic">✦</span><div><b id="st-sum">—</b><span class="muted small">AI summaries created</span></div></div>
+ </div>
+</section>
+<section id="features" class="wrap"><h2>Key concepts</h2><div class="grid3">
+ <article class="card"><div class="ico">◎</div><h3>Resume Analysis</h3><p class="muted">A match score showing how well your resume fits the job, plus the skills you have and the ones you are missing.</p></article>
+ <article class="card"><div class="ico">✎</div><h3>AI Resume Summary</h3><p class="muted">Pick an AI model and get a clear, professional summary of your resume.</p></article>
+ <article class="card"><div class="ico">✦</div><h3>Personalized Recommendations</h3><p class="muted">Prioritized, specific steps to make your resume fit this job.</p></article>
+</div></section>
+<section id="analyze" class="band"><div class="wrap">
+ <div class="a-head"><h2>Analyze your <span class="grad">resume</span></h2><p class="muted">Two quick steps. It takes about a minute.</p></div>
+ <form id="form" class="aform" novalidate>
+  <div class="formcard"><span class="step-tag">Step 1</span><h3>Upload your resume</h3>
+   <div id="dropzone" class="drop" tabindex="0" role="button" aria-label="Upload PDF resume">
+    <div id="dropEmpty"><div class="up-ico">📄</div><p><strong>Drop your resume here</strong></p><label class="btn ghost" for="fileInput" tabindex="0">Browse files</label><p class="muted small">PDF only, up to 10 MB</p></div>
+    <div id="dropFile" hidden><div class="file-row"><span class="pdf">PDF</span><div><strong id="fName"></strong><div class="muted small" id="fSize"></div></div></div>
+    <div class="file-actions"><label class="btn ghost" for="fileInput" tabindex="0">Replace</label><button type="button" class="btn ghost" id="remove">Remove</button></div></div>
+    <input type="file" id="fileInput" accept="application/pdf,.pdf" class="sr">
+   </div>
+   <p class="error" id="fileErr" role="alert"></p>
+  </div>
+  <div class="formcard"><span class="step-tag">Step 2</span><h3>Add the job</h3>
+   <label for="title">Job title <span class="muted">(optional)</span></label>
+   <input id="title" type="text" maxlength="255" placeholder="e.g. Machine Learning Engineer">
+   <label for="jd">Job description</label>
+   <textarea id="jd" rows="6" maxlength="5000" placeholder="Paste the full job post here: responsibilities, required skills and preferred skills (at least 20 characters)"></textarea>
+   <div class="muted small" style="display:flex;justify-content:space-between"><button type="button" class="link" id="sample">✦ Try a sample AI job</button><span><span id="jdCount">0</span> / 5000</span></div>
+   <p class="error" id="jdErr" role="alert"></p>
+  </div>
+  <div class="aform-act"><button class="btn primary big" id="analyzeBtn" type="submit">Analyze Resume</button></div>
+ </form></div></section>
+<section id="faq" class="wrap"><h2>Questions? Answered.</h2><div class="faq">
+ <details><summary>How do I check my resume score?</summary><p>Upload your PDF resume, paste the job description, and press Analyze Resume. Your match score appears in a few seconds.</p></details>
+ <details><summary>How do I improve my score?</summary><p>Look at the Missing Keywords on your results. Add those skills to your resume where they are true for you, then open the Recommendations tab for specific steps and analyze again.</p></details>
+ <details><summary>How do I know my resume is job-ready?</summary><p>A high match score, few missing required skills, and no high-priority items in your recommendations are good signs. Always compare against each job you apply to.</p></details>
+ <details><summary>Which file types can I upload?</summary><p>PDF files only, up to 10 MB. The PDF must contain real text, not just scanned images.</p></details>
+ <details><summary>Which AI model should I choose for my summary?</summary><p>Any of the four works. If one is slow or unavailable, try another and compare the results.</p></details>
+ <details><summary>Is my resume saved?</summary><p>Yes. Your resume text and analysis are stored by the app so you can reopen your results after refreshing the page.</p></details>
+ <details><summary>How long does it take?</summary><p>The analysis is quick. Summaries and recommendations use AI and can take 10 to 40 seconds.</p></details>
+</div></section>
+</main>
+<footer id="about" class="foot"><div class="wrap fgrid">
+ <div><a href="#home" class="logo">CareerLens AI</a><p class="muted small">CareerLens AI compares your resume with a job description, shows your skill gaps, and uses AI to explain what to improve. Matching scores come from the backend, not from guesswork in your browser.</p><div class="soon"><strong>AI Assistant</strong><span>Coming soon</span></div></div>
+ <div><h4>Explore</h4><a href="#home">Home</a><a href="#features">Features</a><a href="#analyze">Analyze Resume</a><a href="#faq">FAQ</a></div>
+ <div><h4>Contact the creator</h4><p class="muted small">Creator: <b class="mat" id="f-name"></b></p><a id="f-mail" href="#">Email</a><a id="f-in" href="#" target="_blank" rel="noopener">LinkedIn</a><a id="f-gh" href="#" target="_blank" rel="noopener">GitHub</a></div>
+</div><div class="copy muted small">© 2026 CareerLens AI. Built with care by <b class="mat" id="f-name2"></b></div></footer>
+<div id="sheet" class="sheet" hidden><div class="sheet-in" role="dialog" aria-modal="true" aria-label="Results">
+ <div class="sheet-top"><div class="tabs" id="tabs" role="tablist"><span class="tab-ind" id="tabInd"></span><button class="tab" id="t-match" role="tab">Match</button><button class="tab" id="t-sum" role="tab">Summary</button><button class="tab" id="t-rec" role="tab">Recommendations</button></div><button class="x" id="closeSheet" aria-label="Close">✕</button></div>
+ <div class="sheet-body">
+  <div id="p-match"><div id="dash"></div></div>
+  <div id="p-sum" hidden><p class="muted">Choose your preferred AI model to generate your resume summary.</p><div class="models" id="models" role="radiogroup" aria-label="AI model"></div><button class="btn primary" id="sumBtn">Generate Resume Summary</button><div id="sumOut"></div></div>
+  <div id="p-rec" hidden><p class="muted">Discover how to improve your resume and increase its relevance to your target job.</p><button class="btn primary" id="recBtn" style="margin-top:8px">Generate Recommendations</button><div id="recOut"></div></div>
+ </div></div></div>
+<div id="overlay" class="overlay" hidden aria-live="polite"><div class="ai-mark" style="width:170px"><i></i><i></i><em></em><svg viewBox="0 0 24 24"><defs><linearGradient id="sb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs><path fill="url(#sb)" d="M12 1l2.4 7.2L22 10.6l-7.6 2.4L12 21l-2.4-8L2 10.6l7.6-2.4z"/></svg></div><h3 id="ovMsg">Uploading your resume...</h3><div class="bar"><div id="bar"></div></div></div>
+<div id="toasts" aria-live="polite"></div>
+<script>
+// ---- config.js ----
+// ============================================================
+//  CONNECT TO YOUR BACKEND: change ONLY the line below.
+//  Local example: "http://localhost:8000"
+// ============================================================
+window.RA = {
+  // EDIT THESE: creator name and contact links shown in the footer.
+  CREATOR: { name: "M.A.T", email: "tyhanhasan@gmail.com", linkedin: "https://www.linkedin.com/in/mosairul-alam-tyhan/", github: "https://github.com/tyhan-data" },
+  API_BASE: "http://localhost:8000",
+  MAX_FILE_BYTES: 10 * 1024 * 1024,
+  TIMEOUT_MS: 90000,
+  MODELS: ["gemini-3.1-flash-lite", "gemini-3-flash-preview", "openai/gpt-oss-20b", "openai/gpt-oss-120b"],
+  STORE_KEY: "analysis_id",
+};
+// ---- ui.js ----
+// Small shared UI helpers (safe DOM building, toasts).
+RA.$ = (id) => document.getElementById(id);
+RA.el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+RA.reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+RA.toast = (msg, isErr) => {
+  const t = RA.el("div", "toast" + (isErr ? " err" : ""), msg);
+  RA.$("toasts").append(t); setTimeout(() => t.remove(), 4500);
+};
+RA.chips = (list, cls) => { const w = RA.el("div", "chips"); (list || []).forEach((s) => w.append(RA.el("span", "chip " + cls, s))); return w; };
+RA.list = (items) => { const u = RA.el("ul"); items.forEach((i) => u.append(RA.el("li", "", i))); return u; };
+RA.scrollTo = (id) => RA.$(id).scrollIntoView({ behavior: RA.reduced ? "auto" : "smooth" });
+RA.stagger = (root) => [...root.children].forEach((e, i) => e.style.setProperty("--i", i));
+// ---- api.js ----
+// All backend communication lives here. No DOM code.
+RA.api = {
+  message(detail) {
+    if (Array.isArray(detail)) return detail.map((d) => d.msg || String(d)).join(" ");
+    return detail || "Something went wrong. Please try again.";
+  },
+  async request(path, options = {}) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), RA.TIMEOUT_MS);
+    try {
+      const res = await fetch(RA.API_BASE + path, { ...options, signal: ctrl.signal });
+      let body;
+      try { body = await res.json(); } catch { throw new Error("The server sent an invalid response."); }
+      if (!res.ok) throw new Error(RA.api.message(body.detail));
+      return body;
+    } catch (e) {
+      if (e.name === "AbortError") throw new Error("The request timed out. Please try again.");
+      if (e instanceof TypeError) throw new Error("Cannot reach the server. Check that the backend is running.");
+      throw e;
+    } finally { clearTimeout(timer); }
+  },
+  // XMLHttpRequest so we can report real upload progress.
+  analyze(formData, onProgress) {
+    return new Promise((resolve, reject) => {
+      const x = new XMLHttpRequest();
+      x.open("POST", RA.API_BASE + "/api/v1/resumes/analyze");
+      x.timeout = RA.TIMEOUT_MS;
+      x.upload.onprogress = (e) => e.lengthComputable && onProgress(e.loaded / e.total, false);
+      x.upload.onload = () => onProgress(1, true);
+      x.onload = () => {
+        let b; try { b = JSON.parse(x.responseText); } catch { return reject(new Error("The server sent an invalid response.")); }
+        x.status >= 200 && x.status < 300 ? resolve(b) : reject(new Error(RA.api.message(b.detail)));
+      };
+      x.onerror = () => reject(new Error("Cannot reach the server. Check that the backend is running."));
+      x.ontimeout = () => reject(new Error("The request timed out. Please try again."));
+      x.send(formData); // browser sets the multipart header
+    });
+  },
+  summary(id, model) { return RA.api.request(`/api/v1/analyses/${id}/summary?preferred_model=${encodeURIComponent(model)}`, { method: "POST" }); },
+  recommendations(id) { return RA.api.request(`/api/v1/analyses/${id}/recommendations`, { method: "POST" }); },
+  getAnalysis(id) { return RA.api.request(`/api/v1/analyses/${id}`); },
+};
+// ---- upload.js ----
+// PDF selection, drag & drop, validation. Browse/Replace use native <label for="fileInput">.
+RA.upload = (() => {
+  let file = null;
+  const $ = RA.$;
+  const fmt = (b) => (b < 1048576 ? (b / 1024).toFixed(0) + " KB" : (b / 1048576).toFixed(2) + " MB");
+  function set(f) {
+    $("fileErr").textContent = "";
+    if (f) {
+      if (!(f.type === "application/pdf" || f.name.toLowerCase().endsWith(".pdf"))) return ($("fileErr").textContent = "Only PDF files are supported.");
+      if (f.size > RA.MAX_FILE_BYTES) return ($("fileErr").textContent = "File is larger than 10 MB. Choose a smaller PDF.");
+      if (f.size === 0) return ($("fileErr").textContent = "This file is empty.");
+    }
+    file = f;
+    $("dropEmpty").hidden = !!f; $("dropFile").hidden = !f;
+    if (f) { $("fName").textContent = f.name; $("fSize").textContent = fmt(f.size); }
+  }
+  function init() {
+    const dz = $("dropzone"), input = $("fileInput");
+    input.addEventListener("click", (e) => { e.stopPropagation(); input.value = ""; });
+    input.addEventListener("change", () => { if (input.files[0]) set(input.files[0]); });
+    dz.addEventListener("click", (e) => { if (!file && !e.target.closest("label,button")) input.click(); });
+    dz.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target === dz && !file) { e.preventDefault(); input.click(); } });
+    dz.querySelectorAll("label[for]").forEach((l) => l.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); input.click(); } }));
+    $("remove").addEventListener("click", (e) => { e.stopPropagation(); set(null); });
+    ["dragenter", "dragover"].forEach((n) => dz.addEventListener(n, (e) => { e.preventDefault(); dz.classList.add("over"); }));
+    ["dragleave", "drop"].forEach((n) => dz.addEventListener(n, (e) => { e.preventDefault(); dz.classList.remove("over"); }));
+    dz.addEventListener("drop", (e) => e.dataTransfer.files[0] && set(e.dataTransfer.files[0]));
+  }
+  return { init, getFile: () => file };
+})();
+// ---- dashboard.js ----
+// Renders the match dashboard from backend data only.
+RA.dashboard = (() => {
+  // Display only: show 0-1 values as percent. Backend scale to be confirmed.
+  const pct = (v) => Math.round(Math.max(0, Math.min(100, v <= 1 ? v * 100 : v)));
+  const BANDS = [
+    [80, "Strong Match", "You have a strong match for this role. Polish the details and apply with confidence."],
+    [60, "Good Match", "You have a solid match for this role. Focus on the missing keywords to increase your score."],
+    [40, "Fair Match", "You match part of this role. Adding the missing skills would help a lot."],
+    [0, "Needs Work", "There is a big gap for this role. Open the recommendations to see what to fix."],
+  ];
+  const E = (tag, cls, text, ...kids) => { const e = RA.el(tag, cls, text); kids.forEach((k) => e.append(k)); return e; };
+  function countUp(node, to) {
+    if (RA.reduced) return (node.textContent = to + "%");
+    const t0 = performance.now();
+    (function tick(now) {
+      const p = Math.min((now - t0) / 1200, 1);
+      node.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))) + "%";
+      if (p < 1) requestAnimationFrame(tick);
+    })(t0);
+  }
+  function group(title, list, cls, d) {
+    const c = E("div", "dcard dpop", null, E("div", "kw-head", null, E("h4", "", title), E("span", "kw-count " + cls, String(list.length))));
+    c.style.setProperty("--d", d);
+    if (list.length) { const chips = RA.chips(cls === "ok" ? list.map((s) => s + " ✓") : list, cls); RA.stagger(chips); c.append(chips); }
+    else c.append(E("p", "muted small", "None"));
+    return c;
+  }
+  function mstat(label, value, cls, d) {
+    const s = E("div", "dcard dpop mstat", null, E("span", "muted small", label), E("b", cls, String(value))); s.style.setProperty("--d", d); return s;
+  }
+  function render(m, o = {}) {
+    const root = RA.$("dash"); root.replaceChildren();
+    const score = pct(m.matching_score), pref = pct(m.preferred_skill_score), C = 2 * Math.PI * 78;
+    const [, label, text] = BANDS.find((b) => score >= b[0]);
+    const matched = m.matched_skills || [], missing = m.missing_skills || [], gap = o.gap || {};
+    const split = ["matched_required", "matched_preferred", "missing_required", "missing_preferred"].some((k) => Array.isArray(gap[k]));
+    const groups = split
+      ? [["Matched required skills", gap.matched_required || [], "ok"], ["Matched preferred skills", gap.matched_preferred || [], "ok"], ["Missing required skills", gap.missing_required || [], "miss"], ["Missing preferred skills", gap.missing_preferred || [], "miss"]]
+      : [["Matched skills", matched, "ok"], ["Missing skills", missing, "miss"]];
+    const share = E("button", "btn ghost", "⇪ Share Report");
+    share.onclick = () => {
+      const t = ["CareerLens AI report", "Match score: " + score + "%", "Matched skills (" + matched.length + "): " + matched.join(", "), "Missing skills (" + missing.length + "): " + missing.join(", ")].join("\n");
+      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => RA.toast("Report copied to clipboard"), () => RA.toast("Could not copy the report", true));
+    };
+    const head = E("div", "dash-head", null, E("div", "dh-l", null, E("span", "dh-ic", "◔"), E("div", "", null, E("h3", "", "Job Match Score"), E("span", "muted small", o.title || "Your resume vs. the target job"))), share);
+    const ring = E("div", "ring");
+    ring.innerHTML = `<svg width="190" height="190" viewBox="0 0 170 170"><defs><linearGradient id="g"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><circle class="t" cx="85" cy="85" r="78"/><circle class="v" cx="85" cy="85" r="78" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg><b>0%</b>`;
+    const left = E("div", "dcard dleft dpop", null, ring, E("div", "lbl", label), E("p", "muted small", text),
+      E("div", "pref", null, E("b", "", pref + "%"), E("span", "muted small", "Preferred skill score"), E("div", "mini", null, E("i"))));
+    left.style.setProperty("--d", 0);
+    const stats = E("div", "mstats", null, mstat("Total matched skills", m.total_matched ?? matched.length, "ok-t", 1), mstat("Total missing skills", m.total_missing ?? missing.length, "miss-t", 2));
+    left.append(stats);
+    const grid = E("div", "groups"); groups.forEach(([t, l, c], i) => grid.append(group(t, l, c, 3 + i)));
+    const recs = E("button", "btn", "View Recommendations"); recs.onclick = () => o.onRecs && o.onRecs();
+    const tip = E("div", "tip dpop", null, E("span", "muted small", "Tip: Add these missing keywords to your resume and experience sections where relevant to improve your match score."), recs);
+    tip.style.setProperty("--d", 3 + groups.length);
+    root.append(head, E("div", "dgrid", null, left, E("div", "dright", null, grid)), tip);
+    requestAnimationFrame(() => { ring.querySelector(".v").style.strokeDashoffset = C * (1 - score / 100); left.querySelector(".mini i").style.width = pref + "%"; });
+    countUp(ring.querySelector("b"), score);
+  }
+  return { render, pct };
+  })();
+// ---- ai.js ----
+// Summary and recommendation sections.
+RA.ai = (() => {
+  const STAR = '<svg viewBox="0 0 24 24"><defs><linearGradient id="sL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs><path fill="url(#sL)" d="M12 1l2.4 7.2L22 10.6l-7.6 2.4L12 21l-2.4-8L2 10.6l7.6-2.4z"/></svg>';
+  const loader = (text) => {
+    const d = RA.el("div", "ai-load"), orb = RA.el("div", "ai-mark"), msg = RA.el("span", "", text);
+    orb.innerHTML = "<i></i><i></i><em></em>" + STAR; orb.style.width = "84px"; d.append(orb, msg);
+    const steps = [text, "Thinking it through...", "Polishing the details...", "Almost there..."]; let n = 0;
+    const t = setInterval(() => { if (!d.isConnected) return clearInterval(t); msg.textContent = steps[++n % steps.length]; }, 2600);
+    return d;
+  };
+  const block = (title, items) => { const f = document.createDocumentFragment(); if (items && items.length) { f.append(RA.el("h3", "", title), RA.list(items)); } return f; };
+  function selectedModel() { return document.querySelector('input[name="model"]:checked').value; }
+  function initModels() {
+    const box = RA.$("models"), sel = RA.el("p", "sel-model");
+    const show = () => { sel.textContent = "Selected model: "; sel.append(RA.el("b", "", selectedModel())); };
+    RA.MODELS.forEach((m, i) => {
+      const l = RA.el("label", "model"), r = RA.el("input"); r.type = "radio"; r.name = "model"; r.value = m; r.checked = i === 0;
+      r.addEventListener("change", show); l.append(r, RA.el("span", "", m)); box.append(l);
+    });
+    box.after(sel); show();
+  }
+  const SUM_PROMPT = "Act as an expert resume writer. Below is my AI-generated resume summary. Improve it: make it concise, specific and ATS-friendly. Keep every fact accurate and do not invent experience.\n\n---\n";
+  const REC_PROMPT = "Act as an expert resume coach. Below is feedback on my resume for a target job. Turn it into a step-by-step plan and show me improved wording for each point. Do not invent experience.\n\n---\n";
+  const copyBtn = (label, text) => {
+    const b = RA.el("button", "btn ghost sm", label);
+    b.onclick = () => (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => RA.toast("Copied. Paste it anywhere."), () => RA.toast("Could not copy", true));
+    return b;
+  };
+  const summaryText = (s, parts) => [s.professional_summary, ...parts.filter((p) => (p[1] || []).length).map((p) => p[0] + ":\n- " + p[1].join("\n- "))].join("\n\n");
+  const recsText = (r) => [
+    "STRENGTHS:\n- " + (r.strengths || []).join("\n- "),
+    "OVERALL FEEDBACK:\n" + r.overall_feedback,
+    "IMPROVEMENTS:\n" + (r.improvements || []).map((i) => "- [" + i.priority + "] " + i.section + ": " + i.current_issue + " Fix: " + i.recommendation + " Why: " + i.reason).join("\n"),
+    "MISSING INFORMATION:\n- " + (r.missing_information || []).join("\n- "),
+    "SUGGESTED SKILLS: " + (r.suggested_skills || []).join(", "),
+  ].join("\n\n");
+  function renderSummary(s, model) {
+    const out = RA.$("sumOut"); out.replaceChildren();
+    const w = RA.el("div", "result"), top = RA.el("div", "sum-top"), grid = RA.el("div", "sum-grid");
+    const parts = [["★ Key strengths", s.key_strengths], ["▣ Experience overview", s.experience_overview], ["✎ Education overview", s.education_overview], ["⚙ Technical highlights", s.technical_highlights]];
+    top.append(RA.el("span", "tag", model ? "Selected model: " + model : "Saved summary"));
+    const txt = summaryText(s, parts), acts = RA.el("div", "acts"); acts.append(copyBtn("Copy summary", txt), copyBtn("Copy for another AI", SUM_PROMPT + txt)); top.append(acts);
+    parts.forEach(([t, l]) => { if (l && l.length) { const c = RA.el("div", "sum-card"); c.append(RA.el("h4", "", t), RA.list(l)); grid.append(c); } });
+    w.append(top, RA.el("blockquote", "sum-hero", s.professional_summary), grid); out.append(w);
+  }
+  function renderRecs(r) {
+    const out = RA.$("recOut"); out.replaceChildren();
+    const w = RA.el("div", "result"), acts = RA.el("div", "acts"), rt = recsText(r);
+    acts.append(copyBtn("Copy All", rt), copyBtn("Copy for Another AI", REC_PROMPT + rt)); w.append(acts);
+    const sec = (title) => { const s = RA.el("section", "rsec"); s.append(RA.el("h3", "", title)); w.append(s); return s; };
+    if ((r.strengths || []).length) {
+      const s = sec("Strengths"), g = RA.el("div", "str-grid");
+      r.strengths.forEach((t, i) => { const c = RA.el("div", "str-card", t); c.style.setProperty("--i", i); g.append(c); }); s.append(g);
+    }
+    sec("Overall feedback").append(RA.el("div", "insight", r.overall_feedback));
+    if ((r.improvements || []).length) {
+      const s = sec("Improvements");
+      r.improvements.forEach((i, n) => {
+        const card = RA.el("div", "imp2"), head = RA.el("button", "imp-head"), body = RA.el("div", "imp-body"), inner = RA.el("div", "imp-in");
+        card.style.setProperty("--i", n); head.type = "button"; head.setAttribute("aria-expanded", "false");
+        head.append(RA.el("span", "badge " + String(i.priority || "").toLowerCase(), i.priority || ""), RA.el("strong", "", i.section), RA.el("span", "chev", "▾"));
+        [["Current issue", i.current_issue], ["Recommendation", i.recommendation], ["Reason", i.reason]].forEach(([k, v]) => {
+          const p = RA.el("p"); p.append(RA.el("strong", "", k + ": "), document.createTextNode(v || "")); inner.append(p);
+        });
+        body.append(inner); card.append(head, body);
+        head.onclick = () => head.setAttribute("aria-expanded", card.classList.toggle("open"));
+        s.append(card);
+      });
+    }
+    if ((r.missing_information || []).length) { const s = sec("Missing information"); r.missing_information.forEach((t) => s.append(RA.el("div", "mi", t))); }
+    if ((r.suggested_skills || []).length) { const s = sec("Suggested skills"), c = RA.chips(r.suggested_skills, "sug"); RA.stagger(c); s.append(c); }
+    out.append(w);
+  }
+  async function run(btn, out, loadText, call, render, doneMsg) {
+    const id = sessionStorage.getItem(RA.STORE_KEY);
+    if (!id) return RA.toast("Analyze a resume first.", true);
+    btn.disabled = true; out.replaceChildren(loader(loadText));
+    try { render(await call(id)); RA.toast(doneMsg); RA.refreshStats && RA.refreshStats(); }
+    catch (e) { out.replaceChildren(); RA.toast(e.message, true); }
+    finally { btn.disabled = false; }
+  }
+  function init() {
+    initModels();
+    RA.$("sumBtn").onclick = () => { const m = selectedModel(); run(RA.$("sumBtn"), RA.$("sumOut"), "Writing your summary with " + m + "...",
+      (id) => RA.api.summary(id, m), (b) => renderSummary(b.data.resume_summary, m), "Summary ready"); };
+    RA.$("recBtn").onclick = () => run(RA.$("recBtn"), RA.$("recOut"), "Preparing your recommendations...",
+      (id) => RA.api.recommendations(id), (b) => renderRecs(b.data.recommendations), "Recommendations ready");
+  }
+  return { init, renderSummary, renderRecs };
+})();
+// ---- app.js ----
+// Page flow: results pop-up, form submit, processing screen, restore, health check.
+(() => {
+  const $ = RA.$;
+  const STEPS = ["Uploading your resume...", "Extracting resume information...", "Understanding job requirements...", "Comparing your skills...", "Preparing your analysis report..."];
+  const SAMPLES = [
+    { t: "Generative AI Engineer", d: `About the role
+We are building AI-powered products for enterprise customers and need a Generative AI Engineer to design, ship and improve LLM-based features such as document Q&A, summarization and AI assistants.
+Responsibilities
+- Build and deploy LLM applications using prompt engineering, RAG pipelines and vector databases
+- Integrate LLM APIs (OpenAI, Gemini, Claude) into production services
+- Evaluate model quality, reduce hallucinations and optimize latency and cost
+- Work with product and backend teams to turn ideas into reliable features
+Required skills: Python, FastAPI, REST APIs, LangChain, prompt engineering, RAG, vector databases (FAISS or Pinecone), SQL, Git, Docker
+Preferred skills: LangGraph, fine-tuning, Hugging Face, AWS or GCP, CI/CD, MLOps, unit testing
+Experience: 2+ years in software or AI engineering` },
+    { t: "Machine Learning Engineer", d: `We are looking for a Machine Learning Engineer to build, train and deploy models that power recommendations and fraud detection for millions of users.
+Responsibilities
+- Develop and train machine learning and deep learning models on large datasets
+- Build data preprocessing and feature engineering pipelines
+- Deploy models as scalable APIs and monitor performance and drift
+- Run experiments and A/B tests and share results with stakeholders
+Required skills: Python, scikit-learn, PyTorch or TensorFlow, pandas, NumPy, SQL, model evaluation, Git, Docker
+Preferred skills: MLflow, Kubernetes, Airflow, Spark, AWS SageMaker, feature stores, A/B testing
+Experience: 3+ years in machine learning; degree in Computer Science, Data Science or a related field` },
+    { t: "NLP Data Scientist", d: `Join our AI team as an NLP Data Scientist working on text classification, entity extraction and semantic search for a large HR platform.
+Responsibilities
+- Fine-tune and evaluate transformer models for NLP tasks
+- Build embeddings and semantic search features
+- Clean and analyze unstructured text data
+- Present findings and model results to non-technical teams
+Required skills: Python, NLP, Hugging Face Transformers, spaCy, PyTorch, pandas, SQL, statistics, Git
+Preferred skills: LLMs, embeddings, vector search, MLflow, FastAPI, cloud platforms (AWS or GCP), data visualization
+Experience: 2+ years in data science or NLP` },
+  ];
+  let busy = false, timer, lastMatch = null, lastGap = null;
+  function moveInd() { const a = document.querySelector('.tab[aria-selected="true"]'), i = $("tabInd"); if (a && i) { i.style.width = a.offsetWidth + "px"; i.style.transform = "translateX(" + a.offsetLeft + "px)"; } }
+  function tabTo(t) {
+    ["match", "sum", "rec"].forEach((k) => {
+      const p = $("p-" + k), on = k === t; p.hidden = !on; $("t-" + k).setAttribute("aria-selected", on); $("t-" + k).tabIndex = on ? 0 : -1;
+      if (on) { p.classList.remove("panel-in"); void p.offsetWidth; p.classList.add("panel-in"); }
+    });
+    moveInd();
+  }
+  function renderDash() { RA.dashboard.render(lastMatch, { gap: lastGap, title: sessionStorage.getItem("job_title") || "", onRecs: () => tabTo("rec") }); }
+  function openSheet(tab) { $("sheet").hidden = false; document.body.classList.add("lock"); tabTo(tab || "match"); }
+  function closeSheet() { $("sheet").hidden = true; document.body.classList.remove("lock"); }
+  function overlay(on) {
+    $("overlay").hidden = !on; clearInterval(timer);
+    if (on) { $("ovMsg").textContent = STEPS[0]; $("bar").className = ""; $("bar").style.width = "0"; }
+  }
+  function rotateStatus() {
+    let i = 1; $("bar").className = "indet";
+    timer = setInterval(() => { $("ovMsg").textContent = STEPS[Math.min(i++, STEPS.length - 1)]; }, 2500);
+  }
+  async function submit(e) {
+    e.preventDefault(); if (busy) return;
+    const file = RA.upload.getFile(), jd = $("jd").value.trim();
+    $("jdErr").textContent = ""; $("fileErr").textContent = "";
+    if (!file) return ($("fileErr").textContent = "Upload your resume as a PDF first.");
+    if (jd.length < 20) return ($("jdErr").textContent = "Job description must be at least 20 characters.");
+    const fd = new FormData(); fd.append("file", file); fd.append("job_description", jd);
+    if ($("title").value.trim()) fd.append("job_title", $("title").value.trim());
+    busy = true; $("analyzeBtn").disabled = true; overlay(true);
+    try {
+      const res = await RA.api.analyze(fd, (p, done) => { if (done) rotateStatus(); else $("bar").style.width = Math.round(p * 100) + "%"; });
+      sessionStorage.setItem(RA.STORE_KEY, res.analysis_id); sessionStorage.setItem("job_title", $("title").value.trim());
+      lastMatch = res.data.matching_result; lastGap = null;
+      try { lastGap = (await RA.api.getAnalysis(res.analysis_id)).data.skill_gap; } catch { /* optional: falls back to matched/missing lists */ }
+      $("sumOut").replaceChildren(); $("recOut").replaceChildren(); $("viewBtn").hidden = false;
+      overlay(false); openSheet("match"); renderDash(); RA.toast("Analysis complete"); loadStats();
+    } catch (err) { overlay(false); RA.toast(err.message, true); }
+    finally { busy = false; $("analyzeBtn").disabled = false; }
+  }
+  async function restore() {
+    const id = sessionStorage.getItem(RA.STORE_KEY); if (!id) return;
+    try {
+      const d = (await RA.api.getAnalysis(id)).data; lastMatch = d.matching_result; lastGap = d.skill_gap; $("viewBtn").hidden = false;
+      if (d.resume_summary) RA.ai.renderSummary(d.resume_summary, null);
+      if (d.recommendations) RA.ai.renderRecs(d.recommendations);
+    } catch { sessionStorage.removeItem(RA.STORE_KEY); }
+  }
+  function animateNum(node, to, suffix) {
+    if (RA.reduced || !(to > 0)) return (node.textContent = to + suffix);
+    const t0 = performance.now();
+    (function tick(now) {
+      const p = Math.min((now - t0) / 1200, 1);
+      node.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    })(t0);
+  }
+  async function loadStats() {
+    // Optional endpoint GET /api/v1/stats (see README). Shows "—" if it does not exist.
+    try {
+      const s = await RA.api.request("/api/v1/stats");
+      animateNum($("st-total"), s.total_analyses, "");
+      animateNum($("st-sum"), s.summaries_generated, "");
+      if (s.average_score != null) animateNum($("st-avg"), Math.round(s.average_score <= 1 ? s.average_score * 100 : s.average_score), "%");
+    } catch (e) {
+      console.warn("Stats unavailable. Add GET /api/v1/stats to your backend (see README).", e);
+      ["st-total", "st-avg", "st-sum"].forEach((id) => ($(id).closest(".stat").title = "Add the /api/v1/stats endpoint to your backend (see README)."));
+    }
+  }
+  function initFooter() {
+    const a = RA.CREATOR, spaced = [...a.name.toUpperCase()].join("");
+    $("f-name").textContent = spaced; $("f-name2").textContent = spaced;
+    $("f-mail").href = "mailto:" + a.email; $("f-in").href = a.linkedin; $("f-gh").href = a.github;
+  }
+  async function checkBackend() {
+    const s = $("status");
+    try { const r = await fetch(RA.API_BASE + "/api/v1/health"); if (!r.ok) throw 0; s.className = "status on"; s.lastChild.textContent = "Backend online"; }
+    catch { s.className = "status off"; s.lastChild.textContent = "Backend offline"; s.title = "Check API_BASE in the script and that CORS is enabled."; }
+  }
+  document.addEventListener("DOMContentLoaded", () => {
+    RA.upload.init(); RA.ai.init(); RA.refreshStats = loadStats; restore(); checkBackend(); loadStats(); initFooter();
+    $("form").addEventListener("submit", submit);
+    $("jd").addEventListener("input", () => ($("jdCount").textContent = $("jd").value.length));
+    { let si = 0; $("sample").onclick = () => { const s = SAMPLES[si++ % SAMPLES.length]; $("title").value = s.t; $("jd").value = s.d; $("jd").dispatchEvent(new Event("input")); RA.toast("Sample loaded: " + s.t); }; }
+    $("viewBtn").onclick = () => { openSheet("match"); if (lastMatch) renderDash(); };
+    $("closeSheet").onclick = closeSheet;
+    document.addEventListener("keydown", (e) => e.key === "Escape" && closeSheet());
+    const KEYS = ["match", "sum", "rec"];
+    KEYS.forEach((k, n) => {
+      $("t-" + k).onclick = () => tabTo(k);
+      $("t-" + k).addEventListener("keydown", (e) => {
+        const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!d) return;
+        const nk = KEYS[(n + d + 3) % 3]; tabTo(nk); $("t-" + nk).focus();
+      });
+    });
+    addEventListener("resize", moveInd);
+    $("burger").onclick = () => { const o = $("menu").classList.toggle("open"); $("burger").setAttribute("aria-expanded", o); };
+    $("menu").onclick = () => $("menu").classList.remove("open");
+  });
+})();
+</script>
+</body></html>
