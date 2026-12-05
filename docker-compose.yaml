@@ -1,5 +1,4 @@
 services:
-
   backend:
     build:
       context: .
@@ -15,5 +14,8 @@ services:
 
     environment:
       DATABASE_URL: ${DOCKER_DATABASE_URL}
+
+    volumes:
+      - .:/app
 
     restart: unless-stopped

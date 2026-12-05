@@ -1,9 +1,12 @@
+numpy
+
 fastapi
 uvicorn
 pydantic
 pydantic_settings
 
 langchain
+langchain-core
 langchain-google-genai
 langchain-groq
 
