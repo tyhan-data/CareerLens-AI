@@ -32,7 +32,6 @@ Upload a PDF resume, paste a job description, and get a **match score**, a **ski
 Most resumes are judged against a job's listed skills, but candidates rarely know where they fall short. **CareerLens AI** reads a PDF resume, uses LLMs to extract the candidate's profile and the job's requirements as structured data, and compares them with a **hybrid matching engine** (keyword + semantic). The output is a match score, matched and missing skills, an AI-written summary, and prioritized recommendations, all saved in a database.
 
 **Built for:** job seekers, students, and career changers tailoring a resume to a specific job.
-
 ## Screenshots
 
 | Home | Resume Upload |
@@ -42,6 +41,14 @@ Most resumes are judged against a job's listed skills, but candidates rarely kno
 | Match Score | Get Recommendation |
 |---|---|
 | ![Match score](screenshot_and_docs/03-match-score.png) | ![Get recommendation](screenshot_and_docs/04-get-recommendation.png) |
+
+## Demo Video
+
+See CareerLens AI in action: upload a resume, paste a job description, and get the match score, skill gap, summary, and recommendations.
+
+[![Watch the demo](demo_video/Career-Lens-ai-demo.mp4)](demo_video/Career-Lens-ai-demo.mp4)
+
+> Click the image to watch the demo video.
 
 ## Key Highlights
 
