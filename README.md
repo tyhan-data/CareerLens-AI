@@ -42,13 +42,7 @@ Most resumes are judged against a job's listed skills, but candidates rarely kno
 |---|---|
 | ![Match score](screenshot_and_docs/03-match-score.png) | ![Get recommendation](screenshot_and_docs/04-get-recommendation.png) |
 
-## Demo Video
 
-See CareerLens AI in action: upload a resume, paste a job description, and get the match score, skill gap, summary, and recommendations.
-
-[![Watch the demo](demo_video/Career-Lens-ai-demo.mp4)](demo_video/Career-Lens-ai-demo.mp4)
-
-> Click the image to watch the demo video.
 
 ## Key Highlights
 
